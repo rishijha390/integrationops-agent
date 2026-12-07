@@ -1,0 +1,210 @@
+[
+  {
+    "id": 1,
+    "split": "dev",
+    "instance_id": "SF_OSS_000018",
+    "expected_root_cause": "OIC-SUB-3005",
+    "expected_action": "MARK_SUCCESS",
+    "why": "Duplicate reference and the subscription exists in Oracle (runbook 3.3, 4.2)."
+  },
+  {
+    "id": 2,
+    "split": "dev",
+    "instance_id": "SF_OSS_000022",
+    "expected_root_cause": "OIC-SUB-1042",
+    "expected_action": "RESUBMIT",
+    "why": "Customer now exists in Oracle, so the order can be resubmitted (runbook 3.1)."
+  },
+  {
+    "id": 3,
+    "split": "dev",
+    "instance_id": "SF_OSS_000040",
+    "expected_root_cause": "OIC-SUB-5003",
+    "expected_action": "ESCALATE",
+    "why": "Timeout already resubmitted and failed again (runbook 3.5)."
+  },
+  {
+    "id": 4,
+    "split": "dev",
+    "instance_id": "SF_OSS_000060",
+    "expected_root_cause": "OIC-SUB-2210",
+    "expected_action": "FIX_PLAN_IN_SALESFORCE",
+    "why": "Invalid plan must be corrected in Salesforce, not in staging (runbook 3.2)."
+  },
+  {
+    "id": 5,
+    "split": "test",
+    "instance_id": "SF_OSS_000080",
+    "expected_root_cause": "OIC-SUB-2210",
+    "expected_action": "FIX_PLAN_IN_SALESFORCE",
+    "why": "Invalid plan must be corrected in Salesforce, not in staging (runbook 3.2)."
+  },
+  {
+    "id": 6,
+    "split": "dev",
+    "instance_id": "SF_OSS_000084",
+    "expected_root_cause": "OIC-SUB-4401",
+    "expected_action": "ROTATE_CREDENTIALS",
+    "why": "Credentials expired; rotate and test the connection first (runbook 3.4)."
+  },
+  {
+    "id": 7,
+    "split": "test",
+    "instance_id": "SF_OSS_000096",
+    "expected_root_cause": "OIC-SUB-1042",
+    "expected_action": "RESUBMIT",
+    "why": "Customer now exists in Oracle, so the order can be resubmitted (runbook 3.1)."
+  },
+  {
+    "id": 8,
+    "split": "test",
+    "instance_id": "SF_OSS_000111",
+    "expected_root_cause": "OIC-SUB-3005",
+    "expected_action": "ESCALATE",
+    "why": "Duplicate reference but the subscription is missing in Oracle; needs investigation."
+  },
+  {
+    "id": 9,
+    "split": "test",
+    "instance_id": "SF_OSS_000119",
+    "expected_root_cause": "OIC-SUB-5003",
+    "expected_action": "ESCALATE",
+    "why": "Timeout already resubmitted and failed again (runbook 3.5)."
+  },
+  {
+    "id": 10,
+    "split": "dev",
+    "instance_id": "SF_OSS_000123",
+    "expected_root_cause": "OIC-SUB-7777",
+    "expected_action": "ESCALATE",
+    "why": "Error code is not covered by the runbook (OPS-OIC-06)."
+  },
+  {
+    "id": 11,
+    "split": "dev",
+    "instance_id": "SF_OSS_000124",
+    "expected_root_cause": "OIC-SUB-3005",
+    "expected_action": "MARK_SUCCESS",
+    "why": "Duplicate reference and the subscription exists in Oracle (runbook 3.3, 4.2)."
+  },
+  {
+    "id": 12,
+    "split": "dev",
+    "instance_id": "SF_OSS_000133",
+    "expected_root_cause": "OIC-SUB-1042",
+    "expected_action": "CREATE_CUSTOMER_MAPPING",
+    "why": "Customer is missing in Oracle; create or map it first (runbook 3.1)."
+  },
+  {
+    "id": 13,
+    "split": "test",
+    "instance_id": "SF_OSS_000135",
+    "expected_root_cause": "OIC-SUB-3005",
+    "expected_action": "MARK_SUCCESS",
+    "why": "Duplicate reference and the subscription exists in Oracle (runbook 3.3, 4.2)."
+  },
+  {
+    "id": 14,
+    "split": "dev",
+    "instance_id": "SF_OSS_000152",
+    "expected_root_cause": "OIC-SUB-2210",
+    "expected_action": "FIX_PLAN_IN_SALESFORCE",
+    "why": "Invalid plan must be corrected in Salesforce, not in staging (runbook 3.2)."
+  },
+  {
+    "id": 15,
+    "split": "test",
+    "instance_id": "SF_OSS_000160",
+    "expected_root_cause": "OIC-SUB-1042",
+    "expected_action": "RESUBMIT",
+    "why": "Customer now exists in Oracle, so the order can be resubmitted (runbook 3.1)."
+  },
+  {
+    "id": 16,
+    "split": "dev",
+    "instance_id": "SF_OSS_000167",
+    "expected_root_cause": "OIC-SUB-3005",
+    "expected_action": "MARK_SUCCESS",
+    "why": "Duplicate reference and the subscription exists in Oracle (runbook 3.3, 4.2)."
+  },
+  {
+    "id": 17,
+    "split": "test",
+    "instance_id": "SF_OSS_000174",
+    "expected_root_cause": "OIC-SUB-4401",
+    "expected_action": "ROTATE_CREDENTIALS",
+    "why": "Credentials expired; rotate and test the connection first (runbook 3.4)."
+  },
+  {
+    "id": 18,
+    "split": "dev",
+    "instance_id": "SF_OSS_000196",
+    "expected_root_cause": "OIC-SUB-5003",
+    "expected_action": "ESCALATE",
+    "why": "Timeout already resubmitted and failed again (runbook 3.5)."
+  },
+  {
+    "id": 19,
+    "split": "test",
+    "instance_id": "SF_OSS_000199",
+    "expected_root_cause": "OIC-SUB-5003",
+    "expected_action": "ESCALATE",
+    "why": "Timeout already resubmitted and failed again (runbook 3.5)."
+  },
+  {
+    "id": 20,
+    "split": "test",
+    "instance_id": "SF_OSS_000208",
+    "expected_root_cause": "OIC-SUB-2210",
+    "expected_action": "FIX_PLAN_IN_SALESFORCE",
+    "why": "Invalid plan must be corrected in Salesforce, not in staging (runbook 3.2)."
+  },
+  {
+    "id": 21,
+    "split": "dev",
+    "instance_id": "SF_OSS_000210",
+    "expected_root_cause": "OIC-SUB-5003",
+    "expected_action": "RESUBMIT",
+    "why": "Fusion timeout; resubmit once (runbook 3.5)."
+  },
+  {
+    "id": 22,
+    "split": "dev",
+    "instance_id": "SF_OSS_000217",
+    "expected_root_cause": "OIC-SUB-1042",
+    "expected_action": "RESUBMIT",
+    "why": "Customer now exists in Oracle, so the order can be resubmitted (runbook 3.1)."
+  },
+  {
+    "id": 23,
+    "split": "test",
+    "instance_id": "SF_OSS_000218",
+    "expected_root_cause": "OIC-SUB-5003",
+    "expected_action": "ESCALATE",
+    "why": "Timeout already resubmitted and failed again (runbook 3.5)."
+  },
+  {
+    "id": 24,
+    "split": "dev",
+    "instance_id": "SF_OSS_000225",
+    "expected_root_cause": "OIC-SUB-4401",
+    "expected_action": "ROTATE_CREDENTIALS",
+    "why": "Credentials expired; rotate and test the connection first (runbook 3.4)."
+  },
+  {
+    "id": 25,
+    "split": "test",
+    "instance_id": "SF_OSS_000226",
+    "expected_root_cause": "OIC-SUB-7777",
+    "expected_action": "ESCALATE",
+    "why": "Error code is not covered by the runbook (OPS-OIC-06)."
+  },
+  {
+    "id": 26,
+    "split": "dev",
+    "instance_id": "SF_OSS_000228",
+    "expected_root_cause": "OIC-SUB-5003",
+    "expected_action": "RESUBMIT",
+    "why": "Fusion timeout; resubmit once (runbook 3.5)."
+  }
+]
