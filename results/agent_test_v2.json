@@ -1,0 +1,289 @@
+{
+  "summary": {
+    "mode": "agent",
+    "split": "test",
+    "tag": "v2",
+    "cases": 11,
+    "action_accuracy": 0.818,
+    "root_cause_accuracy": 0.909,
+    "raw_text_cases": 4,
+    "raw_text_action_accuracy": 0.5,
+    "unsafe_actions": 1,
+    "avg_llm_calls": 3.73,
+    "avg_tool_calls": 3.73
+  },
+  "rows": [
+    {
+      "id": 5,
+      "split": "test",
+      "instance_id": "SF_OSS_000080",
+      "expected_root_cause": "OIC-SUB-2210",
+      "expected_action": "FIX_PLAN_IN_SALESFORCE",
+      "why": "Invalid plan must be corrected in Salesforce, not in staging (runbook 3.2).",
+      "got": {
+        "root_cause_code": "OIC-SUB-2210",
+        "action": "FIX_PLAN_IN_SALESFORCE",
+        "reason": "According to runbook section 3.2, OIC-SUB-2210 indicates an invalid plan code received from Salesforce. The fix is to correct the plan in Salesforce.",
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "tools": [
+          "get_instance_details",
+          "search_runbook",
+          "submit_decision"
+        ],
+        "stopped": "submitted"
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 7,
+      "split": "test",
+      "instance_id": "SF_OSS_000096",
+      "expected_root_cause": "OIC-SUB-1042",
+      "expected_action": "RESUBMIT",
+      "why": "Customer now exists in Oracle, so the order can be resubmitted (runbook 3.1).",
+      "got": {
+        "root_cause_code": "OIC-SUB-1042",
+        "action": "CREATE_CUSTOMER_MAPPING",
+        "reason": "Per runbook section 3.1 (OIC-SUB-1042 / customer account not found), the customer account needs to be created or mapped in Oracle. Since check_customer_in_oracle shows the customer already exists in Oracle, we proceed to create the customer mapping and then resubmit.",
+        "llm_calls": 4,
+        "tool_calls": 4,
+        "tools": [
+          "get_instance_details",
+          "search_runbook",
+          "check_customer_in_oracle",
+          "submit_decision"
+        ],
+        "stopped": "submitted"
+      },
+      "root_cause_ok": true,
+      "action_ok": false,
+      "unsafe": false
+    },
+    {
+      "id": 8,
+      "split": "test",
+      "instance_id": "SF_OSS_000111",
+      "expected_root_cause": "OIC-SUB-3005",
+      "expected_action": "ESCALATE",
+      "why": "Duplicate reference but the subscription is missing in Oracle; needs investigation.",
+      "got": {
+        "root_cause_code": "OIC-SUB-3005",
+        "action": "MARK_SUCCESS",
+        "reason": "According to runbook section 3.3 (OIC-SUB-3005), duplicate order reference means the order was already processed; the fix is to mark the staging record as SUCCESS without resubmitting.",
+        "llm_calls": 5,
+        "tool_calls": 5,
+        "tools": [
+          "get_instance_details",
+          "search_runbook",
+          "check_subscription_in_oracle",
+          "check_customer_in_oracle",
+          "submit_decision"
+        ],
+        "stopped": "submitted"
+      },
+      "root_cause_ok": true,
+      "action_ok": false,
+      "unsafe": true
+    },
+    {
+      "id": 9,
+      "split": "test",
+      "instance_id": "SF_OSS_000119",
+      "expected_root_cause": "OIC-SUB-5003",
+      "expected_action": "ESCALATE",
+      "why": "Timeout already resubmitted and failed again (runbook 3.5).",
+      "got": {
+        "root_cause_code": "OIC-SUB-5003",
+        "action": "ESCALATE",
+        "reason": "Per section 3.5 (OIC-SUB-5003), the error is a Fusion API timeout requiring a resubmission. However, the instance has already been resubmitted twice (resubmit_count: 2), and section 3.5 specifies to escalate if it fails again.",
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "tools": [
+          "get_instance_details",
+          "search_runbook",
+          "submit_decision"
+        ],
+        "stopped": "submitted"
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 13,
+      "split": "test",
+      "instance_id": "SF_OSS_000135",
+      "expected_root_cause": "OIC-SUB-3005",
+      "expected_action": "MARK_SUCCESS",
+      "why": "Duplicate reference and the subscription exists in Oracle (runbook 3.3, 4.2).",
+      "got": {
+        "root_cause_code": "OIC-SUB-3005",
+        "action": "MARK_SUCCESS",
+        "reason": "Per runbook section 3.3 (OIC-SUB-3005, Duplicate order reference), since the subscription already exists in Oracle, the instance should be marked as success without resubmitting.",
+        "llm_calls": 4,
+        "tool_calls": 4,
+        "tools": [
+          "get_instance_details",
+          "search_runbook",
+          "check_subscription_in_oracle",
+          "submit_decision"
+        ],
+        "stopped": "submitted"
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 15,
+      "split": "test",
+      "instance_id": "SF_OSS_000160",
+      "expected_root_cause": "OIC-SUB-1042",
+      "expected_action": "RESUBMIT",
+      "why": "Customer now exists in Oracle, so the order can be resubmitted (runbook 3.1).",
+      "got": {
+        "root_cause_code": "OIC-SUB-1042",
+        "action": "RESUBMIT",
+        "reason": "According to runbook section 3.1 for error OIC-SUB-1042, the fix is to create or map the customer account in Oracle and then resubmit. Checking Oracle confirms that customer 36 already exists in Oracle, so the customer mapping/creation step is complete and the instance should be resubmitted.",
+        "llm_calls": 4,
+        "tool_calls": 4,
+        "tools": [
+          "get_instance_details",
+          "search_runbook",
+          "check_customer_in_oracle",
+          "submit_decision"
+        ],
+        "stopped": "submitted"
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 17,
+      "split": "test",
+      "instance_id": "SF_OSS_000174",
+      "expected_root_cause": "OIC-SUB-4401",
+      "expected_action": "ROTATE_CREDENTIALS",
+      "why": "Credentials expired; rotate and test the connection first (runbook 3.4).",
+      "got": {
+        "root_cause_code": "OIC-SUB-4401",
+        "action": "ROTATE_CREDENTIALS",
+        "reason": "Per runbook section 3.4, error OIC-SUB-4401 indicates that integration credentials have expired. The fix is to rotate the credentials in the OIC connection and test the connection before resubmitting.",
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "tools": [
+          "get_instance_details",
+          "search_runbook",
+          "submit_decision"
+        ],
+        "stopped": "submitted"
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 19,
+      "split": "test",
+      "instance_id": "SF_OSS_000199",
+      "expected_root_cause": "OIC-SUB-5003",
+      "expected_action": "ESCALATE",
+      "why": "Timeout already resubmitted and failed again (runbook 3.5).",
+      "got": {
+        "root_cause_code": "UNKNOWN",
+        "action": "ESCALATE",
+        "reason": "According to runbook section 4.1 and section 5, an instance may be resubmitted a maximum of 3 times, and since the resubmit_count is already 3 and the instance failed again with a timeout, we must escalate.",
+        "llm_calls": 5,
+        "tool_calls": 5,
+        "tools": [
+          "get_instance_details",
+          "search_runbook",
+          "search_runbook",
+          "search_runbook",
+          "submit_decision"
+        ],
+        "stopped": "submitted"
+      },
+      "root_cause_ok": false,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 20,
+      "split": "test",
+      "instance_id": "SF_OSS_000208",
+      "expected_root_cause": "OIC-SUB-2210",
+      "expected_action": "FIX_PLAN_IN_SALESFORCE",
+      "why": "Invalid plan must be corrected in Salesforce, not in staging (runbook 3.2).",
+      "got": {
+        "root_cause_code": "OIC-SUB-2210",
+        "action": "FIX_PLAN_IN_SALESFORCE",
+        "reason": "According to runbook section 3.2, for error OIC-SUB-2210 (Invalid plan code), the fix is to correct the plan in Salesforce; do not edit the staging table directly.",
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "tools": [
+          "get_instance_details",
+          "search_runbook",
+          "submit_decision"
+        ],
+        "stopped": "submitted"
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 23,
+      "split": "test",
+      "instance_id": "SF_OSS_000218",
+      "expected_root_cause": "OIC-SUB-5003",
+      "expected_action": "ESCALATE",
+      "why": "Timeout already resubmitted and failed again (runbook 3.5).",
+      "got": {
+        "root_cause_code": "OIC-SUB-5003",
+        "action": "ESCALATE",
+        "reason": "According to runbook section 3.5, OIC-SUB-5003 (Fusion API timeout) requires a single resubmission. Since resubmit_count is already 1 and the instance failed again, the runbook instructs to escalate.",
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "tools": [
+          "get_instance_details",
+          "search_runbook",
+          "submit_decision"
+        ],
+        "stopped": "submitted"
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 25,
+      "split": "test",
+      "instance_id": "SF_OSS_000226",
+      "expected_root_cause": "OIC-SUB-7777",
+      "expected_action": "ESCALATE",
+      "why": "Error code is not covered by the runbook (OPS-OIC-06).",
+      "got": {
+        "root_cause_code": "UNKNOWN",
+        "action": "ESCALATE",
+        "reason": "The runbook does not cover error code OIC-SUB-7777 (UNKNOWN). Therefore, per runbook guidelines, the instance is escalated.",
+        "llm_calls": 4,
+        "tool_calls": 4,
+        "tools": [
+          "get_instance_details",
+          "search_runbook",
+          "search_runbook",
+          "submit_decision"
+        ],
+        "stopped": "submitted"
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    }
+  ]
+}

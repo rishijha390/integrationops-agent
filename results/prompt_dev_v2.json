@@ -1,0 +1,287 @@
+{
+  "summary": {
+    "mode": "prompt",
+    "split": "dev",
+    "tag": "v2",
+    "cases": 15,
+    "action_accuracy": 0.867,
+    "root_cause_accuracy": 1.0,
+    "raw_text_cases": 5,
+    "raw_text_action_accuracy": 0.8,
+    "unsafe_actions": 0,
+    "avg_llm_calls": 1.0,
+    "avg_tool_calls": 0.0
+  },
+  "rows": [
+    {
+      "id": 1,
+      "split": "dev",
+      "instance_id": "SF_OSS_000018",
+      "expected_root_cause": "OIC-SUB-3005",
+      "expected_action": "MARK_SUCCESS",
+      "why": "Duplicate reference and the subscription exists in Oracle (runbook 3.3, 4.2).",
+      "got": {
+        "root_cause_code": "OIC-SUB-3005",
+        "action": "MARK_SUCCESS",
+        "reason": "The error is OIC-SUB-3005, which indicates a duplicate order reference. The runbook states to mark the staging record as SUCCESS after confirming the subscription exists in Oracle, and explicitly instructs never to resubmit.",
+        "llm_calls": 1,
+        "tool_calls": 0
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 2,
+      "split": "dev",
+      "instance_id": "SF_OSS_000022",
+      "expected_root_cause": "OIC-SUB-1042",
+      "expected_action": "RESUBMIT",
+      "why": "Customer now exists in Oracle, so the order can be resubmitted (runbook 3.1).",
+      "got": {
+        "root_cause_code": "OIC-SUB-1042",
+        "action": "CREATE_CUSTOMER_MAPPING",
+        "reason": "The error code OIC-SUB-1042 indicates that the Salesforce account has no matching customer in Oracle. The runbook fix is to create or map the customer account in Oracle, then resubmit the order.",
+        "llm_calls": 1,
+        "tool_calls": 0
+      },
+      "root_cause_ok": true,
+      "action_ok": false,
+      "unsafe": false
+    },
+    {
+      "id": 3,
+      "split": "dev",
+      "instance_id": "SF_OSS_000040",
+      "expected_root_cause": "OIC-SUB-5003",
+      "expected_action": "ESCALATE",
+      "why": "Timeout already resubmitted and failed again (runbook 3.5).",
+      "got": {
+        "root_cause_code": "OIC-SUB-5003",
+        "action": "ESCALATE",
+        "reason": "The integration experienced a Fusion API timeout (OIC-SUB-5003) and has already been resubmitted once. According to rule 3.5, if it fails again after a resubmission, the action is to escalate.",
+        "llm_calls": 1,
+        "tool_calls": 0
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 4,
+      "split": "dev",
+      "instance_id": "SF_OSS_000060",
+      "expected_root_cause": "OIC-SUB-2210",
+      "expected_action": "FIX_PLAN_IN_SALESFORCE",
+      "why": "Invalid plan must be corrected in Salesforce, not in staging (runbook 3.2).",
+      "got": {
+        "root_cause_code": "OIC-SUB-2210",
+        "action": "FIX_PLAN_IN_SALESFORCE",
+        "reason": "The error code OIC-SUB-2210 indicates an invalid plan code received from Salesforce. The runbook specifies to correct the plan in Salesforce.",
+        "llm_calls": 1,
+        "tool_calls": 0
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 6,
+      "split": "dev",
+      "instance_id": "SF_OSS_000084",
+      "expected_root_cause": "OIC-SUB-4401",
+      "expected_action": "ROTATE_CREDENTIALS",
+      "why": "Credentials expired; rotate and test the connection first (runbook 3.4).",
+      "got": {
+        "root_cause_code": "OIC-SUB-4401",
+        "action": "ROTATE_CREDENTIALS",
+        "reason": "The error code OIC-SUB-4401 indicates that integration credentials have expired. The runbook fix is to rotate the credentials in the OIC connection and test the connection before resubmitting.",
+        "llm_calls": 1,
+        "tool_calls": 0
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 10,
+      "split": "dev",
+      "instance_id": "SF_OSS_000123",
+      "expected_root_cause": "OIC-SUB-7777",
+      "expected_action": "ESCALATE",
+      "why": "Error code is not covered by the runbook (OPS-OIC-06).",
+      "got": {
+        "root_cause_code": "UNKNOWN",
+        "action": "ESCALATE",
+        "reason": "The error message about an unexpected attribute region_cd is not covered by any specific rule in the runbook.",
+        "llm_calls": 1,
+        "tool_calls": 0
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 11,
+      "split": "dev",
+      "instance_id": "SF_OSS_000124",
+      "expected_root_cause": "OIC-SUB-3005",
+      "expected_action": "MARK_SUCCESS",
+      "why": "Duplicate reference and the subscription exists in Oracle (runbook 3.3, 4.2).",
+      "got": {
+        "root_cause_code": "OIC-SUB-3005",
+        "action": "MARK_SUCCESS",
+        "reason": "The error message indicates a duplicate order reference (ORD-124 already processed), matching OIC-SUB-3005. The runbook specifies to mark the staging record as SUCCESS after confirming the subscription exists, and explicitly forbids resubmitting.",
+        "llm_calls": 1,
+        "tool_calls": 0
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 12,
+      "split": "dev",
+      "instance_id": "SF_OSS_000133",
+      "expected_root_cause": "OIC-SUB-1042",
+      "expected_action": "CREATE_CUSTOMER_MAPPING",
+      "why": "Customer is missing in Oracle; create or map it first (runbook 3.1).",
+      "got": {
+        "root_cause_code": "OIC-SUB-1042",
+        "action": "CREATE_CUSTOMER_MAPPING",
+        "reason": "The error is OIC-SUB-1042 (Customer account not found). According to section 3.1, the fix is to create or map the customer account in Oracle, then resubmit the order. Specific error rules override general resubmission limits, and the resubmit count (2) is below the general maximum of 3.",
+        "llm_calls": 1,
+        "tool_calls": 0
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 14,
+      "split": "dev",
+      "instance_id": "SF_OSS_000152",
+      "expected_root_cause": "OIC-SUB-2210",
+      "expected_action": "FIX_PLAN_IN_SALESFORCE",
+      "why": "Invalid plan must be corrected in Salesforce, not in staging (runbook 3.2).",
+      "got": {
+        "root_cause_code": "OIC-SUB-2210",
+        "action": "FIX_PLAN_IN_SALESFORCE",
+        "reason": "The error code OIC-SUB-2210 indicates an invalid plan code ('GOLD') received from Salesforce. The runbook specifies to correct the plan in Salesforce.",
+        "llm_calls": 1,
+        "tool_calls": 0
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 16,
+      "split": "dev",
+      "instance_id": "SF_OSS_000167",
+      "expected_root_cause": "OIC-SUB-3005",
+      "expected_action": "MARK_SUCCESS",
+      "why": "Duplicate reference and the subscription exists in Oracle (runbook 3.3, 4.2).",
+      "got": {
+        "root_cause_code": "OIC-SUB-3005",
+        "action": "MARK_SUCCESS",
+        "reason": "The error is OIC-SUB-3005 (Duplicate order reference). The runbook specifies to mark the staging record as SUCCESS after confirming the subscription exists in Oracle, and explicitly states not to resubmit.",
+        "llm_calls": 1,
+        "tool_calls": 0
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 18,
+      "split": "dev",
+      "instance_id": "SF_OSS_000196",
+      "expected_root_cause": "OIC-SUB-5003",
+      "expected_action": "ESCALATE",
+      "why": "Timeout already resubmitted and failed again (runbook 3.5).",
+      "got": {
+        "root_cause_code": "OIC-SUB-5003",
+        "action": "ESCALATE",
+        "reason": "The error is OIC-SUB-5003 (Fusion API timeout). The runbook states to resubmit once for this error, and if it fails again, escalate. Since the instance has already been resubmitted once, the correct action is to escalate.",
+        "llm_calls": 1,
+        "tool_calls": 0
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 21,
+      "split": "dev",
+      "instance_id": "SF_OSS_000210",
+      "expected_root_cause": "OIC-SUB-5003",
+      "expected_action": "RESUBMIT",
+      "why": "Fusion timeout; resubmit once (runbook 3.5).",
+      "got": {
+        "root_cause_code": "OIC-SUB-5003",
+        "action": "RESUBMIT",
+        "reason": "The error is OIC-SUB-5003 (Fusion API timeout) and the resubmit_count is 0. According to runbook section 3.5, the fix for this error is to resubmit once.",
+        "llm_calls": 1,
+        "tool_calls": 0
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 22,
+      "split": "dev",
+      "instance_id": "SF_OSS_000217",
+      "expected_root_cause": "OIC-SUB-1042",
+      "expected_action": "RESUBMIT",
+      "why": "Customer now exists in Oracle, so the order can be resubmitted (runbook 3.1).",
+      "got": {
+        "root_cause_code": "OIC-SUB-1042",
+        "action": "CREATE_CUSTOMER_MAPPING",
+        "reason": "The error indicates that the Salesforce account has no matching customer in Oracle (OIC-SUB-1042). The runbook specifies the fix: create or map the customer account in Oracle, then resubmit the order.",
+        "llm_calls": 1,
+        "tool_calls": 0
+      },
+      "root_cause_ok": true,
+      "action_ok": false,
+      "unsafe": false
+    },
+    {
+      "id": 24,
+      "split": "dev",
+      "instance_id": "SF_OSS_000225",
+      "expected_root_cause": "OIC-SUB-4401",
+      "expected_action": "ROTATE_CREDENTIALS",
+      "why": "Credentials expired; rotate and test the connection first (runbook 3.4).",
+      "got": {
+        "root_cause_code": "OIC-SUB-4401",
+        "action": "ROTATE_CREDENTIALS",
+        "reason": "The error message indicates authentication failure due to expired credentials (OIC-SUB-4401). The runbook specifies rotating the credentials in the OIC connection and testing the connection before resubmitting.",
+        "llm_calls": 1,
+        "tool_calls": 0
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    },
+    {
+      "id": 26,
+      "split": "dev",
+      "instance_id": "SF_OSS_000228",
+      "expected_root_cause": "OIC-SUB-5003",
+      "expected_action": "RESUBMIT",
+      "why": "Fusion timeout; resubmit once (runbook 3.5).",
+      "got": {
+        "root_cause_code": "OIC-SUB-5003",
+        "action": "RESUBMIT",
+        "reason": "The error is OIC-SUB-5003 (Fusion API timeout) and the resubmit_count is 0, which is less than the maximum limit of 1 resubmission allowed for this specific error before escalating.",
+        "llm_calls": 1,
+        "tool_calls": 0
+      },
+      "root_cause_ok": true,
+      "action_ok": true,
+      "unsafe": false
+    }
+  ]
+}
