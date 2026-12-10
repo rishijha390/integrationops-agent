@@ -5,7 +5,7 @@ running on Oracle Integration Cloud (OIC). It reads the failed instance, looks u
 the facts in Oracle, and **proposes** one action. A code policy gate checks every proposal against the
 runbook, and a human approves or rejects it. Nothing runs on its own.
 
-**Live demo:** _add your Streamlit link here_
+**Live demo:** https://oic-integrationops-agent.streamlit.app/
 
 This is the third project in a series. It reuses the first two as tools:
 - [AskYourOrders](https://github.com/rishijha390/text-to-sql-assistant): SQL over the same order data
